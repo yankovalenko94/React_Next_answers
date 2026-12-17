@@ -1,0 +1,30 @@
+import { useEffect, useState } from "react";
+import { Header } from "./layout/Header";
+import { Sidebar } from "./layout/Sidebar";
+// import { DashboardPage } from "../features/dashboard/DashboardPage";
+import { ProductsPage } from "../features/products/ProductsPage";
+// import { ProductDetailPage } from "../features/products/ProductDetailPage";
+import { OrdersPage } from "../features/orders/OrdersPage";
+// import { Spinner } from "../shared/ui/Spinner";
+// import { ErrorState } from "../shared/ui/ErrorState";
+import styles from "./App.module.css";
+
+export function App() {
+	return (
+		<div className={styles.app} data-theme="light">
+			<Sidebar />
+			<div className={styles.workspace}>
+				<Header />
+				<main className={styles.main} id="main-content">
+					{/* <DashboardPage /> */}
+					{/* Swap the page above for one of these static page previews: */}
+					{/* <OrdersPage /> */}
+					<ProductsPage />
+					{/* <ProductDetailPage /> */}
+					{/* <Spinner /> */}
+					{/* <ErrorState /> */}
+				</main>
+			</div>
+		</div>
+	);
+}

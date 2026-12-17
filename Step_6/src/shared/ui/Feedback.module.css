@@ -1,0 +1,7 @@
+.spinnerWrap { display: flex; align-items: center; justify-content: center; gap: 13px; min-height: 220px; color: var(--muted); font-size: 16px; }
+.spinner { width: 30px; height: 30px; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: turn .8s linear infinite; }
+.error { padding: 30px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.error h2 { margin: 0 0 8px; font: 700 27px Georgia, 'Times New Roman', serif; }
+.error p { margin: 0; color: var(--muted); line-height: 1.5; }
+@keyframes turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
