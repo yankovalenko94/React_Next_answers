@@ -1,0 +1,267 @@
+.page,
+.detailPage {
+	display: grid;
+	gap: 24px;
+}
+.page h1,
+.detailPage h1 {
+	margin: 0;
+	font:
+		700 48px/1.1 Georgia,
+		"Times New Roman",
+		serif;
+	letter-spacing: -0.035em;
+}
+.pageTop {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 18px;
+}
+.primaryButton {
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+	padding: 13px 20px;
+	border: 0;
+	border-radius: 9px;
+	background: #9e804d;
+	color: #fff;
+	font-size: 16px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+.primaryButton svg,
+.backLink svg,
+.deleteButton svg {
+	width: 20px;
+	height: 20px;
+}
+.tabs {
+	display: flex;
+	width: fit-content;
+	max-width: 100%;
+	padding: 4px;
+	border: 1px solid var(--line);
+	border-radius: 11px;
+	background: var(--surface-subtle);
+	overflow-x: auto;
+}
+.tabs button {
+	padding: 10px 19px;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: var(--text);
+	font-size: 16px;
+	white-space: nowrap;
+}
+.tabs .activeTab {
+	background: #9e804d;
+	color: #fff;
+}
+.tablePanel {
+	min-width: 0;
+	padding: 16px;
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	background: var(--surface);
+	box-shadow: var(--shadow);
+}
+.tableScroll {
+	overflow-x: auto;
+}
+.table {
+	width: 100%;
+	border-collapse: collapse;
+	text-align: left;
+}
+.table th {
+	padding: 13px 16px;
+	background: var(--surface-subtle);
+	font-size: 14px;
+}
+.table th:first-child {
+	border-radius: 9px 0 0 9px;
+}
+.table th:last-child {
+	border-radius: 0 9px 9px 0;
+}
+.table td {
+	height: 106px;
+	padding: 11px 16px;
+	border-bottom: 1px solid var(--line);
+	font-size: 17px;
+}
+.table tbody tr:last-child td {
+	border-bottom: 0;
+}
+.table th:first-child,
+.table td:first-child {
+	width: 115px;
+}
+.table th:nth-child(2),
+.table td:nth-child(2) {
+	width: 47%;
+}
+.table img {
+	display: block;
+	width: 76px;
+	height: 76px;
+	border-radius: 9px;
+	object-fit: cover;
+}
+.table a {
+	font-weight: 700;
+	text-decoration-color: var(--accent);
+	text-underline-offset: 4px;
+}
+.table a:hover {
+	color: var(--accent-ink);
+}
+.price {
+	font-weight: 700;
+	white-space: nowrap;
+}
+.backLink {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	width: fit-content;
+	color: var(--accent-ink);
+	font-weight: 700;
+	text-decoration: none;
+}
+.detailPage {
+	gap: 20px;
+}
+.detailGrid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 22px;
+	margin-top: 10px;
+}
+.detailImage,
+.detailPanel {
+	min-width: 0;
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	background: var(--surface);
+	overflow: hidden;
+}
+.detailImage img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 1.17;
+	object-fit: cover;
+}
+
+.detailPanel {
+	padding: 25px 28px;
+}
+.detailPanel dl {
+	margin: 0;
+}
+.detailPanel dl > div {
+	display: grid;
+	grid-template-columns: 38% 1fr;
+	padding: 20px 0;
+	border-bottom: 1px solid var(--line);
+	font-size: 18px;
+}
+.detailPanel dt {
+	color: var(--muted);
+}
+.detailPanel dd {
+	margin: 0;
+	font-weight: 700;
+}
+.deleteButton {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	margin: 32px auto 0;
+	padding: 12px 20px;
+	border: 1px solid #db6965;
+	border-radius: 9px;
+	background: transparent;
+	color: #da6966;
+	font-weight: 700;
+}
+
+@media (max-width: 800px) {
+	.page h1,
+	.detailPage h1 {
+		font-size: 38px;
+	}
+	.primaryButton {
+		padding: 11px 12px;
+		font-size: 13px;
+	}
+	.primaryButton svg {
+		width: 16px;
+		height: 16px;
+	}
+	.tabs button {
+		padding: 9px 13px;
+		font-size: 14px;
+	}
+	.tablePanel {
+		padding: 9px;
+	}
+	.table {
+		min-width: 650px;
+	}
+	.detailGrid {
+		grid-template-columns: 1fr;
+	}
+	.detailImage img {
+		aspect-ratio: 1.25;
+	}
+}
+
+@media (max-width: 600px) {
+	.table {
+		min-width: 0;
+	}
+	.table thead {
+		display: none;
+	}
+	.table tbody {
+		display: grid;
+		gap: 11px;
+	}
+	.table tr {
+		display: grid;
+		grid-template-columns: 66px minmax(0, 1fr);
+		gap: 2px 12px;
+		padding: 11px;
+		border: 1px solid var(--line);
+		border-radius: 9px;
+	}
+	.table td {
+		height: auto;
+		padding: 0;
+		border: 0;
+		font-size: 14px;
+	}
+	.table td:first-child {
+		grid-row: 1 / 4;
+		width: 66px;
+	}
+	.table img {
+		width: 66px;
+		height: 66px;
+	}
+	.table td:nth-child(2),
+	.table td:nth-child(3),
+	.table td:nth-child(4) {
+		grid-column: 2;
+		width: auto;
+	}
+	.table td:nth-child(3) {
+		color: var(--muted);
+		font-size: 12px;
+	}
+}

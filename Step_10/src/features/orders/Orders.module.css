@@ -1,0 +1,39 @@
+.page { display: grid; gap: 24px; }
+.page h1 { margin: 0; font: 700 48px/1.1 Georgia, 'Times New Roman', serif; letter-spacing: -.035em; }
+.tabs { display: flex; width: fit-content; max-width: 100%; padding: 4px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface-subtle); overflow-x: auto; }
+.tabs button { padding: 10px 19px; border: 0; border-radius: 8px; background: none; color: var(--text); font-size: 16px; white-space: nowrap; }
+.tabs .activeTab { background: #9e804d; color: #fff; }
+.tablePanel { min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); }
+.tableScroll { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; text-align: left; }
+.table th { padding: 13px 14px; background: var(--surface-subtle); font-size: 14px; white-space: nowrap; }
+.table th:first-child { border-radius: 9px 0 0 9px; }.table th:last-child { border-radius: 0 9px 9px 0; }
+.table td { height: 87px; padding: 11px 14px; border-bottom: 1px solid var(--line); font-size: 15px; }
+.table tbody tr:last-child td { border-bottom: 0; }
+.table td:nth-child(3), .table td:nth-child(5) { white-space: nowrap; }
+.orderId, .customer, .price { font-weight: 700; }
+.table select { width: 132px; height: 39px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-subtle); color: var(--text); font-size: 14px; }
+
+@media (max-width: 800px) {
+  .page { gap: 18px; }
+  .page h1 { font-size: 38px; }
+  .tabs button { padding: 9px 13px; font-size: 14px; }
+  .tablePanel { padding: 9px; }
+  .table { min-width: 920px; }
+}
+
+@media (max-width: 600px) {
+  .table { min-width: 0; }
+  .table thead { display: none; }
+  .table tbody { display: grid; gap: 11px; }
+  .table tr { display: grid; gap: 5px; padding: 12px; border: 1px solid var(--line); border-radius: 9px; }
+  .table td { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: auto; padding: 2px 0; border: 0; font-size: 13px; text-align: right; }
+  .table td:nth-child(3), .table td:nth-child(5) { white-space: normal; }
+  .table td::before { flex: none; color: var(--muted); font-size: 12px; font-weight: 400; text-align: left; }
+  .table td:nth-child(1)::before { content: 'Order'; }
+  .table td:nth-child(2)::before { content: 'Customer'; }
+  .table td:nth-child(3)::before { content: 'Phone'; }
+  .table td:nth-child(4)::before { content: 'Items'; }
+  .table td:nth-child(5)::before { content: 'Total'; }
+  .table td:nth-child(6)::before { content: 'Status'; }
+}

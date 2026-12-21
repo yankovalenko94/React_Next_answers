@@ -1,0 +1,55 @@
+.app {
+	--canvas: #f7f7f8;
+	--surface: #fff;
+	--surface-subtle: #f1f1f2;
+	--text: #202127;
+	--muted: #6e7077;
+	--line: #d8d9dd;
+	--accent: #a6844d;
+	--accent-soft: #f4e8d2;
+	--accent-ink: #6d5229;
+	--sidebar: #292b30;
+	--sidebar-text: #fff;
+	--shadow: 0 7px 30px rgb(25 25 30 / 5%);
+	display: grid;
+	grid-template-columns: 245px minmax(0, 1fr);
+	min-height: 100vh;
+	background: var(--canvas);
+	color: var(--text);
+}
+
+.app[data-theme="dark"] {
+	--canvas: #17181d;
+	--surface: #202126;
+	--surface-subtle: #2b2c31;
+	--text: #f3f0e9;
+	--muted: #b8b6b2;
+	--line: #41434a;
+	--accent: #d4b176;
+	--accent-soft: #473c2d;
+	--accent-ink: #efd9b6;
+	--sidebar: #1d1e22;
+	--sidebar-text: #f3f0e9;
+	--shadow: 0 7px 30px rgb(0 0 0 / 10%);
+}
+
+.workspace {
+	min-width: 0;
+}
+:global(#modal-root) {
+	position: absolute;
+}
+.main {
+	width: min(100%, 1510px);
+	margin: 0 auto;
+	padding: 32px 32px 60px;
+}
+
+@media (max-width: 800px) {
+	.app {
+		grid-template-columns: 1fr;
+	}
+	.main {
+		padding: 24px 16px 48px;
+	}
+}

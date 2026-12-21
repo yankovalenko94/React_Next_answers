@@ -1,0 +1,55 @@
+.page { display: grid; gap: 24px; }
+.page h1 { margin: 0 0 1px; font: 700 48px/1.1 Georgia, 'Times New Roman', serif; letter-spacing: -.035em; }
+.panel { min-width: 0; padding: 20px 18px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); }
+.panel + .panel { margin-top: 10px; }
+.panel h2 { margin: 0 4px 18px; font-size: 26px; line-height: 1.2; }
+.tableScroll { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; text-align: left; }
+.table th { padding: 13px 16px; background: var(--surface-subtle); font-size: 16px; white-space: nowrap; }
+.table th:first-child { border-radius: 9px 0 0 9px; }
+.table th:last-child { border-radius: 0 9px 9px 0; }
+.table td { height: 88px; padding: 7px 16px; border-bottom: 1px solid var(--line); font-size: 18px; }
+.table tbody tr:last-child td { border-bottom: 0; }
+.orderId, .customer, .price { font-weight: 700; white-space: nowrap; }
+.item { display: flex; align-items: center; gap: 14px; min-width: 220px; font-weight: 700; }
+.item img { display: block; width: 72px; height: 72px; flex: none; border-radius: 10px; object-fit: cover; }
+.item small { display: block; margin-top: 5px; color: var(--muted); font-size: 14px; font-weight: 400; }
+.status { display: inline-block; min-width: 72px; padding: 7px 13px; border-radius: 100px; background: var(--accent-soft); color: var(--accent-ink); font-size: 15px; text-align: center; }
+.chart { padding: 8px 16px 2px; }
+.chartRow { display: grid; grid-template-columns: 175px minmax(0, 1fr) 36px; align-items: center; gap: 15px; height: 46px; font-size: 16px; }
+.chartRow > span { text-align: right; white-space: nowrap; }
+.chartRow strong { font-size: 16px; font-weight: 500; }
+.track { height: 24px; background: repeating-linear-gradient(to right, transparent 0, transparent calc(20% - 1px), var(--line) calc(20% - 1px), var(--line) 20%); }
+.bar { height: 100%; background: linear-gradient(90deg, #c3a16b, #a98650); }
+.bar18 { width: 90%; }.bar14 { width: 70%; }.bar12 { width: 60%; }.bar9 { width: 45%; }.bar7 { width: 35%; }
+.axis { display: flex; justify-content: space-between; margin: 4px 36px 0 190px; padding-top: 8px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.axisLabel { margin: 30px 36px 0 190px; color: var(--muted); font-size: 14px; text-align: center; }
+
+@media (max-width: 800px) {
+  .page { gap: 18px; }
+  .page h1 { font-size: 38px; }
+  .panel { padding: 17px 13px; }
+  .panel + .panel { margin-top: 0; }
+  .panel h2 { margin-bottom: 14px; font-size: 20px; }
+  .table { min-width: 760px; }
+  .chart { padding: 0; }
+  .chartRow { grid-template-columns: 127px minmax(0, 1fr) 23px; gap: 7px; height: 42px; font-size: 11px; }
+  .chartRow strong { font-size: 12px; }
+  .axis { margin-left: 134px; margin-right: 23px; }
+  .axis { font-size: 11px; }
+  .axisLabel { margin: 8px 23px 0 134px; }
+}
+
+@media (max-width: 600px) {
+  .table { min-width: 0; }
+  .table thead { display: none; }
+  .table tbody { display: grid; gap: 11px; }
+  .table tr { display: grid; gap: 1px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; }
+  .table td { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: auto; min-height: 35px; padding: 3px 0; border: 0; font-size: 14px; text-align: right; white-space: normal; }
+  .table td::before { content: attr(data-label); color: var(--muted); font-size: 12px; font-weight: 400; text-align: left; }
+  .table td:nth-child(3) { align-items: center; }
+  .item { justify-content: flex-end; min-width: 0; gap: 8px; text-align: right; }
+  .item img { width: 42px; height: 42px; }
+  .item small { font-size: 11px; }
+  .status { padding: 4px 9px; font-size: 12px; }
+}
