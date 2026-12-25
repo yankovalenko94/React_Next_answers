@@ -23,7 +23,7 @@ export function ProductTable() {
 			});
 
 		return () => controller.abort();
-	});
+	}, []);
 
 	if (loading) return <Spinner />;
 	if (error) return <ErrorState />;
